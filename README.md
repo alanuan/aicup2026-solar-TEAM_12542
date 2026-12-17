@@ -64,6 +64,23 @@ python run_all.py --input 測試資料夾 --v16 runs/resnet18/submission_v16_res
 
 比賽照片不在本專案內，請使用主辦單位提供的資料。`model_v3/` 各模型的訓練程式與順序見 `original/aicup/model_v3/run.sh`。
 
+## Qwen2.5-VL 與偵測器 v2
+
+`run_all.py` 直接讀取這兩個模型已算好的分數，產生提交檔時不需要執行以下步驟。
+
+```bash
+# 下載三份 LoRA 權重（Releases，共約 485 MB）
+python download_qwen_lora.py
+
+# Qwen2.5-VL-7B 重新評分（需 GPU、官方基座模型與模組裁圖；套件版本見 original/aicup/model_v3/vlm_results/results/env.txt）
+python weights_addon/rescore_qwen.py --mode full --base 基座資料夾 --crops 裁圖資料夾 --out qwen_scores.jsonl
+
+# 偵測器 v2（需 C++17 編譯器；官方測試集放在 original/aicup/9_30_test_set/test/）
+cd original/aicup
+python -m pip install -r baseline_v1/requirements.txt
+python model_v2/run.py predict --workers 4
+```
+
 ## 硬體與時間
 
 - 產生提交檔：只用 CPU，4 執行緒的 Kaggle 主機約 8 分鐘。
@@ -78,6 +95,8 @@ python run_all.py --input 測試資料夾 --v16 runs/resnet18/submission_v16_res
 | `predict.py`、`make_crops.py`、`train.py` | 主模型的推論、裁圖與訓練 |
 | `original/aicup/model_v3/` | 模組分割、參考模板 CNN、特徵分類器、原因句規則 |
 | `original/aicup/dual_defect_v12/`、`dual_defect_v13/`、`dual_defect_v16/` | 分數融合、跨圖佐證與邊界修正、外觀近鄰複審 |
+| `original/aicup/model_v2/`、`original/aicup/baseline_v1/` | 偵測器 v2 的程式與權重 |
+| `download_qwen_lora.py`、`weights_addon/` | 下載 Qwen2.5-VL LoRA 權重、重新評分 |
 | `weights/`、`original/aicup/model_v3/output/`、`original/aicup/dual_defect_v16/reference/` | 模型權重 |
 | `results/` | 驗證報告與提交檔 |
 | `download_large_files.py`、`verify.py` | 下載大檔案、檢查檔案完整 |

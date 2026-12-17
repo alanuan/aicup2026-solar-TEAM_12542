@@ -1,0 +1,27 @@
+{
+  "torch": "2.15.0",
+  "peft": "0.22.0",
+  "transformers": "5.24.0",
+  "safetensors": "0.8.0",
+  "scope": "All LoRA tensors and low-rank projection branches on CPU. Base model shape only (meta and zero-stride CPU views). No full Qwen forward pass.",
+  "adapters": {
+    "lora_foldA": {
+      "sha256": "e230c38bea15bc7c7fecab85fb408e4b12dfd44014876e40f9c1367855a945be",
+      "loaded_and_compared": 392,
+      "tested_nonzero_lora_projections": 196,
+      "parameters": 40370176
+    },
+    "lora_foldB": {
+      "sha256": "5531ca1708acaac0ac6b6cafa47886511131dad72196341983f9525fa703b9aa",
+      "loaded_and_compared": 392,
+      "tested_nonzero_lora_projections": 196,
+      "parameters": 40370176
+    },
+    "lora_full": {
+      "sha256": "dbcbdeb9e7003178f76c440c35b33746e25f896155f8e3121a16f338e52aae30",
+      "loaded_and_compared": 392,
+      "tested_nonzero_lora_projections": 196,
+      "parameters": 40370176
+    }
+  }
+}

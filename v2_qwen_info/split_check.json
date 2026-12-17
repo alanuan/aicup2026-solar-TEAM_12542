@@ -1,0 +1,54 @@
+{
+  "scope": "Cross-check of archived score IDs against metadata and training group assignments, without rerunning Qwen.",
+  "training_crops": 10317,
+  "test_crops": 7736,
+  "adapters": {
+    "lora_foldA": {
+      "training_pool": 7089,
+      "held_out_groups": [
+        "G02",
+        "G05",
+        "G06",
+        "G07",
+        "G11",
+        "G12"
+      ],
+      "scored_crops": 3228,
+      "modalities": {
+        "EO": 1530,
+        "IR": 1698
+      },
+      "historical_file": "foldA_heldout.jsonl",
+      "ids_match_in_order": true
+    },
+    "lora_foldB": {
+      "training_pool": 3228,
+      "held_out_groups": [
+        "G01",
+        "G03",
+        "G04",
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "scored_crops": 7089,
+      "modalities": {
+        "EO": 3609,
+        "IR": 3480
+      },
+      "historical_file": "foldB_heldout.jsonl",
+      "ids_match_in_order": true
+    },
+    "lora_full": {
+      "training_pool": 10317,
+      "held_out_groups": [],
+      "scored_crops": 7736,
+      "modalities": {
+        "EO": 3323,
+        "IR": 4413
+      },
+      "historical_file": "full_test.jsonl",
+      "ids_match_in_order": true
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "Qwen2.5-VL-7B-Instruct": {
+    "lora_full": {
+      "sha256": "dbcbdeb9e7003178f76c440c35b33746e25f896155f8e3121a16f338e52aae30",
+      "bytes": 161539072,
+      "tensors": 392,
+      "parameters": 40370176,
+      "rank": 16,
+      "alpha": 32,
+      "all_tensors_finite_and_nonzero": true
+    },
+    "lora_foldA": {
+      "sha256": "e230c38bea15bc7c7fecab85fb408e4b12dfd44014876e40f9c1367855a945be",
+      "bytes": 161539072,
+      "tensors": 392,
+      "parameters": 40370176,
+      "rank": 16,
+      "alpha": 32,
+      "all_tensors_finite_and_nonzero": true
+    },
+    "lora_foldB": {
+      "sha256": "5531ca1708acaac0ac6b6cafa47886511131dad72196341983f9525fa703b9aa",
+      "bytes": 161539072,
+      "tensors": 392,
+      "parameters": 40370176,
+      "rank": 16,
+      "alpha": 32,
+      "all_tensors_finite_and_nonzero": true
+    }
+  },
+  "missing_lora": [],
+  "v2_weights_npz_arrays": {
+    "spots.npz": 40,
+    "outline_IR.npz": 52,
+    "IR_detail.npz": 120,
+    "EO.npz": 89,
+    "thermal.npz": 84,
+    "EO_detail.npz": 120,
+    "IR.npz": 89,
+    "outline_EO.npz": 52,
+    "proposals.zip/EO.npz": 88,
+    "proposals.zip/IR.npz": 88
+  },
+  "v2_prediction_test": {
+    "test_pairs": 696,
+    "images": 1392,
+    "polygons": 58144,
+    "official_format_ok": true,
+    "identical_sha256": "cb3a690d90d8ba4e8dce8e23cc82353c1a2073e356d5198d5ad26629a1ec84c1"
+  },
+  "v2_training_weights": "original",
+  "v2_validation_weights": "reconstructed separately in validation_weights_rebuilt",
+  "base_model_included": false,
+  "peft_check_report": "peft_report.json",
+  "split_check_report": "split_check.json"
+}

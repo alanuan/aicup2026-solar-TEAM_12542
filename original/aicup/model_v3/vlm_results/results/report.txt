@@ -1,0 +1,65 @@
+== zero-shot, all training crops
+EO all: n=5139 pos=991 AUC 0.863
+   G01: n=1361 pos=209 AUC 0.886 (real only 0.923)
+   G02: n=907 pos=119 AUC 0.808 (real only nan)
+   G03: n=109 pos=17 AUC 0.910 (real only nan)
+   G04: n=1713 pos=499 AUC 0.908 (real only 0.901)
+   G05: n=52 pos=8 AUC 0.994 (real only nan)
+   G06: n=19 pos=3 AUC 0.917 (real only nan)
+   G07: n=259 pos=43 AUC 0.943 (real only 0.928)
+   G08: n=31 pos=3 AUC 0.702 (real only nan)
+   G09: n=81 pos=9 AUC 0.878 (real only nan)
+   G10: n=314 pos=40 AUC 0.808 (real only nan)
+   G11: n=188 pos=28 AUC 0.811 (real only nan)
+   G12: n=105 pos=13 AUC 0.839 (real only nan)
+   real anomalies vs hard negatives: AUC 0.802
+IR all: n=5178 pos=1060 AUC 0.694
+   G01: n=1303 pos=170 AUC 0.641 (real only 0.572)
+   G02: n=1098 pos=310 AUC 0.668 (real only 0.649)
+   G03: n=139 pos=47 AUC 0.665 (real only 0.716)
+   G04: n=1615 pos=397 AUC 0.828 (real only 0.939)
+   G05: n=48 pos=4 AUC 0.403 (real only nan)
+   G06: n=18 pos=2 AUC 0.562 (real only nan)
+   G07: n=243 pos=33 AUC 0.644 (real only nan)
+   G08: n=31 pos=3 AUC 0.702 (real only nan)
+   G09: n=84 pos=12 AUC 0.844 (real only nan)
+   G10: n=308 pos=43 AUC 0.569 (real only nan)
+   G11: n=184 pos=24 AUC 0.437 (real only nan)
+   G12: n=107 pos=15 AUC 0.664 (real only nan)
+   real anomalies vs hard negatives: AUC 0.721
+
+== fine-tuned without G02,G05,G06,G07,G11,G12, scored on them
+EO all: n=1530 pos=214 AUC 0.922
+   G02: n=907 pos=119 AUC 0.897 (real only nan)
+   G05: n=52 pos=8 AUC 1.000 (real only nan)
+   G06: n=19 pos=3 AUC 1.000 (real only nan)
+   G07: n=259 pos=43 AUC 0.992 (real only 0.986)
+   G11: n=188 pos=28 AUC 0.967 (real only nan)
+   G12: n=105 pos=13 AUC 0.872 (real only nan)
+   real anomalies vs hard negatives: AUC 0.993
+IR all: n=1698 pos=388 AUC 0.869
+   G02: n=1098 pos=310 AUC 0.918 (real only 0.934)
+   G05: n=48 pos=4 AUC 0.790 (real only nan)
+   G06: n=18 pos=2 AUC 0.625 (real only nan)
+   G07: n=243 pos=33 AUC 0.858 (real only nan)
+   G11: n=184 pos=24 AUC 0.679 (real only nan)
+   G12: n=107 pos=15 AUC 0.767 (real only nan)
+   real anomalies vs hard negatives: AUC 0.842
+
+== fine-tuned without G01,G03,G04,G08,G09,G10, scored on them
+EO all: n=3609 pos=777 AUC 0.894
+   G01: n=1361 pos=209 AUC 0.916 (real only 0.971)
+   G03: n=109 pos=17 AUC 0.988 (real only nan)
+   G04: n=1713 pos=499 AUC 0.913 (real only 0.899)
+   G08: n=31 pos=3 AUC 0.940 (real only nan)
+   G09: n=81 pos=9 AUC 0.941 (real only nan)
+   G10: n=314 pos=40 AUC 0.952 (real only nan)
+   real anomalies vs hard negatives: AUC 0.822
+IR all: n=3480 pos=672 AUC 0.853
+   G01: n=1303 pos=170 AUC 0.778 (real only 0.984)
+   G03: n=139 pos=47 AUC 0.870 (real only 0.930)
+   G04: n=1615 pos=397 AUC 0.893 (real only 0.976)
+   G08: n=31 pos=3 AUC 0.369 (real only nan)
+   G09: n=84 pos=12 AUC 0.818 (real only nan)
+   G10: n=308 pos=43 AUC 0.788 (real only nan)
+   real anomalies vs hard negatives: AUC 0.958
