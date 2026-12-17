@@ -1,0 +1,62 @@
+{
+  "resnet18": {
+    "EO": {
+      "min_logit": -3.481358528137207,
+      "cap": 2,
+      "matched": 309,
+      "proposed": 533,
+      "truth": 352,
+      "fit_instance_f1": 0.6983050847457627,
+      "table": "EO_pred"
+    },
+    "IR": {
+      "min_logit": -1.9623925685882568,
+      "cap": 8,
+      "matched": 248,
+      "proposed": 471,
+      "truth": 444,
+      "fit_instance_f1": 0.5420765027322404,
+      "table": "IR_pred"
+    }
+  },
+  "dinov2_base": {
+    "EO": {
+      "min_logit": -3.805515766143799,
+      "cap": 2,
+      "matched": 322,
+      "proposed": 461,
+      "truth": 352,
+      "fit_instance_f1": 0.7921279212792128,
+      "table": "EO_pred"
+    },
+    "IR": {
+      "min_logit": -2.245722770690918,
+      "cap": 8,
+      "matched": 244,
+      "proposed": 452,
+      "truth": 444,
+      "fit_instance_f1": 0.5446428571428571,
+      "table": "IR_pred"
+    }
+  },
+  "dinov2_large": {
+    "EO": {
+      "min_logit": -4.007585048675537,
+      "cap": 2,
+      "matched": 290,
+      "proposed": 827,
+      "truth": 352,
+      "fit_instance_f1": 0.4919423240033927,
+      "table": "EO_pred"
+    },
+    "IR": {
+      "min_logit": -3.7263407707214355,
+      "cap": 8,
+      "matched": 354,
+      "proposed": 1796,
+      "truth": 444,
+      "fit_instance_f1": 0.31607142857142856,
+      "table": "IR_pred"
+    }
+  }
+}

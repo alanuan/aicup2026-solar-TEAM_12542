@@ -1,0 +1,54 @@
+AI CUP 太陽能板瑕疵檢測｜V16
+
+桌面上的 submission_v16_resnet18.json 是本機版競賽提交檔，可直接交到 AIdea。伺服器 ZIP 的用途是依序比較兩個 DINOv2 視覺模型。只需把 solar_v16_server.zip 傳到上次跑 7B 的 RTX 4090 主機，解壓後執行以下指令。
+
+    unzip solar_v16_server.zip
+    cd solar_v16_server
+    bash run_server.sh
+
+可沿用先前可用 CUDA 的 Python，例如 PYTHON_BIN=/path/to/.venv/bin/python bash run_server.sh。程式優先沿用既有環境，需要安裝套件時會使用本包的 .server-venv。建議使用 Linux、Python 3.10–3.12。第一次執行需要下載公開的 facebook/dinov2-base 與 facebook/dinov2-large 權重與缺少的套件。離線主機可先備妥相同的 Hugging Face 模型目錄與執行環境，再用 MODEL_PATH=/path/to/dinov2-base LARGE_MODEL_PATH=/path/to/dinov2-large bash run_server.sh。只想先完成 Base 比較可用 BASE_ONLY=1 bash run_server.sh。顯存吃緊時可用 BATCH=16 bash run_server.sh。影像特徵每 512 片存一次，每個訓練切分也會存檔。重新執行同一指令可接續。
+
+跑完後把 work_dinov2/v16_dinov2_results.zip 放回桌面的 aicup 資料夾。結果包含 report.json、已核對格式的競賽 JSON、兩種 DINOv2 各自的最終分類頭、逐候選驗證與測試分數，以及實際選中的測試判斷依據。report.json 的 recommended 欄位是這次結果包內對應的提交檔。EO 與 IR 分別跟本機 V16 對照，先比較 Base，再比較 Large；只有在同組驗證和內外層結果能接替現有模型時才更換各自的分支。如果建議檔名為 retained_v16_resnet18.json，表示內容與這次桌面提交檔相同。程式會核對 SHA-256。
+
+模型與資料
+
+• 輸入是 224 × 140 的單片面板裁圖。EO 使用可見光，IR 使用同張影像有效區域的亮度百分位。IR 的數值代表相對亮度。每個模態都用自己的多邊形座標。
+• 訓練標籤來自競賽 train 的 12 個航拍組。EO 有 352 個裂痕與 5,100 個抽樣正常模組，IR 有 444 個熱斑與 5,040 個抽樣正常模組。第二個視圖會把 EO 縮小並降低對比，或對 IR 模擬顯示色盤、量化與解析度損失。
+• 本機分支使用 ImageNet 預訓練 ResNet18 的前三段卷積殘差層，伺服器分支分別使用 DINOv2 ViT-B/14 與 ViT-L/14。主幹固定，共用 6 × 4 個局部特徵的介面。分類頭以整片的弱標籤訓練，對少數高分小區塊和整片訊號加權，並在當折訓練樣本中重抽最難判斷的正常模組。
+• 程式會比較分類頭、正常參考面板，以及外觀比對等方法。外觀比對使用同一批其他照片中 V13 高置信度的異常與正常預測作為參考，計算旋轉／翻轉後的局部特徵距離。目標照片會排除在自己的參考庫外。另一種方法以較稀疏的參考庫重查，並只在訓練組學習一個調整權重。這些參考來自模型預測。測試階段的權重固定。
+• 本機最終採用 EO 外觀比對與 IR 校準後的外觀比對。EO、IR 分別訓練的分類頭也保存在結果包，可重現對照實驗。伺服器會再選一次。
+• 競賽輸出以 V13 的面板幾何與根因描述為基礎。只重審不同相機的 200 組測試配對、共 1,600 個 EO 候選與 2,857 個 IR 候選。新判為瑕疵的模組沿用 V13 的場景／配對根因句規則。完整輸出仍有 696 組、1,392 張影像。整套作業只需要壓縮檔裡的資料。
+
+驗證與限制
+
+• 外層三折以整個航拍組留出。每折訓練只用其餘八組。內層在可用的兩部分之間互換訓練、驗證，以選擇規則和校準權重。公開榜成績沒有進入損失函數或門檻搜尋。這批訓練航拍組在開發歷次方法時已反覆使用，不能取代全新場域驗證。
+• EO_pred 是 V13 在預測框上的裂痕 TIoU。IR_annot 是 V13 在人工面板框上的熱斑分類 F1。IR_pred 是另一套按航拍組留出訓練的 V2 偵測器，在它自己產生的面板框上計算熱斑 TIoU。三張表一律保留完整標註數做分母。報告內 IR_pred 的比較基準鍵沿用 v13，其實際來源記錄在 validation_reference。
+• report.json 中 paired 表示同一面板的原始／退化視圖之平均。nested 是每個外層保留組從內層選定規則後的結果。thinned_reference 進一步把外觀比對的可用參考照片從約二分之一縮到四分之一，檢查決策在參考影像變少時能否維持。壓力測試改變新編碼器的影像輸入；V13 舊分數、候選清單與幾何來自既有快取。
+• 升級條件會同時檢查配對、原始、退化視圖中的找對數、誤報數與分數，也會檢查有瑕疵航拍組的退步。GPU 分支還需對照本機正式選定規則和內外層結果。平台的公開與私人分數只能由平台確認。
+
+重現
+
+只要對競賽測試裁圖重新推論，可在包內執行 python predict_local.py。它會從隨包提供的 ResNet18 權重重新讀圖、比對，建立 inference/submission_v16_resnet18.json，並核對與桌面提交檔的 SHA-256。
+
+在原桌面專案的 dual_defect_v16 內執行 ../model_v3/.venv/bin/python run_v16.py --encoder resnet18 --device cpu --batch 48 可重算本機版。reference/ 內附本機權重、摘要與實際測試候選的數值；assets/ 內已有完整裁圖、候選、V13 基準及官方格式檢查器。prepare_local.py 是從原桌面 aicup 歷次模型快取重建 assets 的本機工具。伺服器可直接使用打包好的 assets。
+
+研究與公開權重
+
+AnomalyDINO，Damm 等，WACV 2025。使用 DINOv2 的局部特徵與正常樣本參考庫進行少樣本工業異常檢測。本版另有競賽標籤、分類頭與外觀比對。
+https://arxiv.org/abs/2405.14529
+
+Towards Total Recall in Industrial Anomaly Detection，Roth 等，CVPR 2022。PatchCore 以預訓練局部描述子及正常樣本記憶庫評估異常。
+https://arxiv.org/abs/2106.08265
+
+Computer Vision Tool for Detection, Mapping and Fault Classification of PV Modules in Aerial IR Videos，Bommes 等。以空拍 IR 先擷取單片模組，再分類故障。
+https://arxiv.org/abs/2106.07314
+
+DINOv2 研究團隊提供的模型與程式。
+https://github.com/facebookresearch/dinov2
+https://huggingface.co/facebook/dinov2-base
+https://huggingface.co/facebook/dinov2-large
+
+ResNet18 預訓練權重來源。
+https://pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html
+
+競賽計分依 author-kit_1012 的 README 第 5–8 節。

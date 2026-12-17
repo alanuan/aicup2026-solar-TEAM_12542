@@ -1,0 +1,50 @@
+{
+  "source": "使用者提供的公開榜成績；雜湊來自本機對應的桌面檔案。",
+  "versions": {
+    "V13": {
+      "filename": "submission_v13_dual_defect.json",
+      "local_file_sha256": "0c1995db2787927d24f5fab3841571d2b5d3bd19ce09be7467baad8da593fb49",
+      "public_score": 0.7585125,
+      "F1_TEXT": 0.99925,
+      "F1_TIoU": 0.65533,
+      "TIoU_crack": 0.52399,
+      "TIoU_hotspot": 0.51857,
+      "TIoU_solar_panel": 0.92344
+    },
+    "V15": {
+      "filename": "submission_v15_dual_defect.json",
+      "local_file_sha256": "e09dcd96d3d0e56fceca1eed4f711411ae56e2f7b16cf0d260f7f03ae677e7da",
+      "public_score": 0.7270139,
+      "F1_TEXT": 0.99924,
+      "F1_TIoU": 0.61034,
+      "TIoU_crack": 0.39917,
+      "TIoU_hotspot": 0.50932,
+      "TIoU_solar_panel": 0.92253
+    },
+    "V16": {
+      "filename": "submission_v16_resnet18.json",
+      "local_file_sha256": "969dc7ddf9e28e1f6cfe2145e651052e84cf59aaffbf21882aa595c348765a70",
+      "public_score": 0.7624202,
+      "F1_TEXT": 0.99922,
+      "F1_TIoU": 0.66093,
+      "TIoU_crack": 0.53641,
+      "TIoU_hotspot": 0.52232,
+      "TIoU_solar_panel": 0.92404
+    },
+    "V18": {
+      "filename": "submission_v18_calibrated_crack.json",
+      "local_file_sha256": "97f42360523e4112f7ed0480d175f98af53dfc1e087dd775e85321fe8a765ba0",
+      "public_score": 0.7624201,
+      "F1_TEXT": 0.99922,
+      "F1_TIoU": 0.66093,
+      "TIoU_crack": 0.53641,
+      "TIoU_hotspot": 0.52232,
+      "TIoU_solar_panel": 0.92404
+    }
+  },
+  "user_reported_comparison": {
+    "better": "V16",
+    "compared_with": "V17",
+    "source": "使用者回報榜上成績，尚未提供 V17 公開總分及分項數值。"
+  }
+}

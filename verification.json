@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-13",
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "transformers": "5.24.0",
+    "opencv-python-headless": "5.1.0.95",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "safetensors": "0.8.0",
+    "shapely": "2.2.0",
+    "Pillow": "13.0.0",
+    "scikit-learn": "1.9.1",
+    "device": "Mac CPU, offline inference"
+  },
+  "official_run": {
+    "official_image_pairs": 696,
+    "v13_rebuilt_sha256": "0c1995db2787927d24f5fab3841571d2b5d3bd19ce09be7467baad8da593fb49",
+    "official_frames_with_review": 400,
+    "review_crops": 4457,
+    "selected_backbones": {
+      "EO": "resnet18",
+      "IR": "resnet18"
+    },
+    "selected_policies": {
+      "EO": "neighbors",
+      "IR": "learned_neighbors"
+    },
+    "changes_vs_v13": {
+      "EO": {
+        "before": 85,
+        "after": 82,
+        "added": 0,
+        "removed": 3
+      },
+      "IR": {
+        "before": 909,
+        "after": 819,
+        "added": 32,
+        "removed": 122
+      }
+    },
+    "release_output": {
+      "images": 1392,
+      "polygons": 65027,
+      "labels": {
+        "crack": 151,
+        "hotspot": 937,
+        "solar_panel": 63939
+      },
+      "sha256": "969dc7ddf9e28e1f6cfe2145e651052e84cf59aaffbf21882aa595c348765a70"
+    },
+    "byte_identical_to_original": true,
+    "input_source": "Original paired EO/IR images plus archived upstream V12 features, scores and links."
+  },
+  "training_assets": {
+    "verified_crops": 28270,
+    "verified_all_crops_byte_for_byte_and_manifest_content": true,
+    "crops_zip_sha256": "57682fb48d2fe7718c0f5bd51a1bdbea6ff282f21f5c25dbd6479a355f06ae06"
+  },
+  "training_run": {
+    "resnet18_groups": 12,
+    "folds": 3,
+    "head_checkpoints_fitted": 14,
+    "full_training_output_sha256": "969dc7ddf9e28e1f6cfe2145e651052e84cf59aaffbf21882aa595c348765a70",
+    "matches_retained_bytes": true,
+    "retrained_heads_example_matches_released_heads_example": true,
+    "segmentation_smoke_training": {
+      "paired_training_scenes": 3,
+      "optimizer_steps": 2,
+      "checkpoint_loaded": true,
+      "example_inference_completed": true
+    },
+    "dinov2_heads_source": "Original archived CUDA fits. CPU verification here used these heads for inference."
+  },
+  "new_image_example_inference": {
+    "resnet18": {
+      "images": 4,
+      "polygons": 279,
+      "labels": {
+        "crack": 4,
+        "hotspot": 4,
+        "solar_panel": 271
+      },
+      "sha256": "53d7768f0f8c80290c748bcfe0950cdfa26a946553de7d2b47a058d445e6feb1"
+    },
+    "dinov2_base": {
+      "images": 4,
+      "polygons": 279,
+      "labels": {
+        "crack": 4,
+        "hotspot": 7,
+        "solar_panel": 268
+      },
+      "sha256": "d7d6c14967a6ca1aff7c441d9a58ea191e1b1a4d69f156ff5f4e40eee31573e1"
+    },
+    "dinov2_large": {
+      "images": 4,
+      "polygons": 279,
+      "labels": {
+        "crack": 4,
+        "hotspot": 16,
+        "solar_panel": 259
+      },
+      "sha256": "31408ae5a9e8a8c9e09dc339514835274442c284fa0f584a547a1b6a5bcd698a"
+    }
+  },
+  "new_image_evaluation": "Two bundled scenes, four images. Object counts are predictions, not labeled performance. No leaderboard score for the new-image rule.",
+  "sample_comparison_to_archived_head_logits": {
+    "definition": "12 targets per modality, sampled uniformly by archived test row index. Scores are the mean of the native and stress-view logits. These are uncalibrated logits, not probabilities or leaderboard metrics.",
+    "resnet18": {
+      "EO": {
+        "n": 12,
+        "mean_abs_logit_difference": 2.0871559778849285e-05,
+        "max_abs_logit_difference": 7.414817810058594e-05,
+        "correlation": 0.9999999998229582
+      },
+      "IR": {
+        "n": 12,
+        "mean_abs_logit_difference": 2.4431074659029644e-05,
+        "max_abs_logit_difference": 6.095319986343384e-05,
+        "correlation": 0.9999999997069384
+      }
+    },
+    "dinov2_base": {
+      "EO": {
+        "n": 12,
+        "mean_abs_logit_difference": 0.03763515998919805,
+        "max_abs_logit_difference": 0.1262812614440918,
+        "correlation": 0.9995266944803733
+      },
+      "IR": {
+        "n": 12,
+        "mean_abs_logit_difference": 0.19359966615835825,
+        "max_abs_logit_difference": 0.740833044052124,
+        "correlation": 0.9909065725354924
+      }
+    },
+    "dinov2_large": {
+      "EO": {
+        "n": 12,
+        "mean_abs_logit_difference": 0.02513069162766139,
+        "max_abs_logit_difference": 0.13227111101150513,
+        "correlation": 0.9997272154792726
+      },
+      "IR": {
+        "n": 12,
+        "mean_abs_logit_difference": 0.2443387359380722,
+        "max_abs_logit_difference": 0.8470249176025391,
+        "correlation": 0.9734286540559981
+      }
+    }
+  },
+  "dinov2_files": {
+    "dinov2_base": {
+      "original_snapshot": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+      "backbone_bytes": 346345912,
+      "backbone_sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841",
+      "heads": {
+        "EO": {
+          "channels": 768,
+          "training_groups": 12,
+          "steps": 360,
+          "sha256": "3f4fd0b2748532b2edaea398d10751dcd4aa94ffab2f7f400a582e0fd776f43f"
+        },
+        "IR": {
+          "channels": 768,
+          "training_groups": 12,
+          "steps": 360,
+          "sha256": "cd919bfa462c5c955ff3524d1fa33f55c93f8fb5634971b1cccfb1b5d78fbd37"
+        }
+      }
+    },
+    "dinov2_large": {
+      "original_snapshot": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+      "backbone_bytes": 1217522888,
+      "backbone_sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
+      "heads": {
+        "EO": {
+          "channels": 1024,
+          "training_groups": 12,
+          "steps": 360,
+          "sha256": "1776a04f3e13489f2dcdc16e31965ec8ad30213aba564cdb0238e5381266980a"
+        },
+        "IR": {
+          "channels": 1024,
+          "training_groups": 12,
+          "steps": 360,
+          "sha256": "735128b16226a6660f8c910e635030583292cc3b4273665934505ef5cf8ab4fe"
+        }
+      }
+    }
+  }
+}

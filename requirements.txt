@@ -1,0 +1,12 @@
+# Python 3.12
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.24.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+safetensors==0.8.0
+shapely==2.2.0
+Pillow==13.0.0
+matplotlib==3.11.2
